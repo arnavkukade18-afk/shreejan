@@ -15,8 +15,11 @@ export function Hero() {
       >
         <source src="/videos/shreejan-hero.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-gradient-hero" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,oklch(0.15_0.04_230/0.6)_100%)]" />
+      {/* Layered premium overlays for legibility + depth */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.12_0.04_230/0.55)_0%,oklch(0.16_0.05_225/0.35)_40%,oklch(0.10_0.04_235/0.85)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,oklch(0.18_0.06_215/0.75)_0%,transparent_45%,oklch(0.14_0.05_230/0.6)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,oklch(0.10_0.04_235/0.75)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,transparent_60%,oklch(0.08_0.03_240/0.5)_100%)]" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white pt-20 pb-12">
         <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-6 animate-fade-up">

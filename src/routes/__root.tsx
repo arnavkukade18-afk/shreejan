@@ -29,14 +29,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Shreejan Study Centre — Best Study Library in Shegaon" },
+      { name: "description", content: "Shegaon's premium abhyasika for UPSC, MPSC, NEET, JEE aspirants." },
+      { name: "author", content: "Shreejan Study Centre" },
+      { property: "og:title", content: "Shreejan Study Centre — Best Study Library in Shegaon" },
+      { property: "og:description", content: "Calm, disciplined, fully-facilitated abhyasika in Shegaon." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {

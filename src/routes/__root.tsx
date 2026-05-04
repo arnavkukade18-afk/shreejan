@@ -33,9 +33,13 @@ export const Route = createRootRoute({
       { name: "description", content: "Shegaon's premium abhyasika for UPSC, MPSC, NEET, JEE aspirants." },
       { name: "author", content: "Shreejan Study Centre" },
       { property: "og:title", content: "Shreejan Study Centre — Best Study Library in Shegaon" },
-      { property: "og:description", content: "Calm, disciplined, fully-facilitated abhyasika in Shegaon." },
+      { property: "og:description", content: "Shegaon's premium abhyasika for UPSC, MPSC, NEET, JEE aspirants." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Shreejan Study Centre — Best Study Library in Shegaon" },
+      { name: "twitter:description", content: "Shegaon's premium abhyasika for UPSC, MPSC, NEET, JEE aspirants." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/t5DOUzKNqNhNNYQhKyWfsImK57g1/social-images/social-1777887974161-555117312_17848343010569377_9177759604537628550_n.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/t5DOUzKNqNhNNYQhKyWfsImK57g1/social-images/social-1777887974161-555117312_17848343010569377_9177759604537628550_n.webp" },
     ],
     links: [
       {

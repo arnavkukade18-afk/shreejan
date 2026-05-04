@@ -72,7 +72,7 @@ export function Contact() {
   );
 }
 
-function ContactCard({ icon: Icon, title, children }: { icon: typeof Mail; title: string; children: React.ReactNode }) {
+function ContactCard({ icon: Icon, title, children }: { icon: React.ComponentType<{ className?: string }>; title: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-4 p-5 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-soft transition-all">
       <div className="w-12 h-12 rounded-xl bg-gradient-cyan text-primary-foreground grid place-items-center shrink-0 shadow-soft">

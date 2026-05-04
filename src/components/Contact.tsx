@@ -1,4 +1,5 @@
-import { Phone, MapPin, Instagram, MessageCircle, Mail } from "lucide-react";
+import { Phone, MapPin, MessageCircle, Mail } from "lucide-react";
+import { Instagram } from "./icons/Instagram";
 import { ADDRESS, INSTAGRAM_URL, MAPS_EMBED, PHONE_PRIMARY, PHONE_SECONDARY, whatsappLink } from "@/lib/contact";
 
 export function Contact() {

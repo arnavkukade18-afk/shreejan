@@ -1,4 +1,5 @@
-import { Instagram, MessageCircle, Phone, MapPin } from "lucide-react";
+import { MessageCircle, Phone, MapPin } from "lucide-react";
+import { Instagram } from "./icons/Instagram";
 import logo from "@/assets/shreejan-logo.jpg";
 import { ADDRESS, INSTAGRAM_URL, PHONE_PRIMARY, whatsappLink } from "@/lib/contact";
 

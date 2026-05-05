@@ -6,12 +6,13 @@ import inauguration from "@/assets/gallery-inauguration.jpg";
 
 export function Gallery() {
   const images = [
-    { src: cabins1, alt: "Premium study cabins with personal lighting", span: "md:col-span-2 md:row-span-2" },
-    { src: hall, alt: "Spacious study hall at Shreejan" },
-    { src: entrance, alt: "Shreejan Study Centre entrance signage" },
+    { src: cabins1, alt: "Premium study cabins with personal lighting" },
     { src: cabins2, alt: "Long rows of ergonomic study desks" },
-    { src: inauguration, alt: "Inauguration ceremony with Hon. Nanasaheb", span: "md:col-span-2" },
+    { src: hall, alt: "Spacious study hall at Shreejan" },
+    { src: inauguration, alt: "Inauguration ceremony with Hon. Nanasaheb" },
+    { src: entrance, alt: "Shreejan Study Centre entrance signage" },
   ];
+
   return (
     <section id="gallery" className="py-20 md:py-28 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -22,13 +23,16 @@ export function Gallery() {
           <h2 className="mt-4 text-3xl md:text-5xl font-bold text-ink">
             Step inside our <span className="text-primary">space.</span>
           </h2>
+          <p className="mt-4 text-muted-foreground">
+            A clean, disciplined environment crafted for serious aspirants.
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[200px] gap-4">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {images.map((img, i) => (
             <div
               key={i}
-              className={`relative overflow-hidden rounded-2xl shadow-soft group ${img.span ?? ""}`}
+              className="relative overflow-hidden rounded-2xl shadow-soft group aspect-[4/3] bg-muted"
             >
               <img
                 src={img.src}
@@ -36,8 +40,10 @@ export function Gallery() {
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                <span className="text-white text-sm font-medium">{img.alt}</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                <span className="text-white text-sm font-medium leading-snug">
+                  {img.alt}
+                </span>
               </div>
             </div>
           ))}

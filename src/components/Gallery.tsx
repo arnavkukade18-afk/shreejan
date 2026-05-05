@@ -2,6 +2,7 @@ import cabins1 from "@/assets/gallery-cabins-1.jpg";
 import cabins2 from "@/assets/gallery-cabins-2.jpg";
 import entrance from "@/assets/gallery-entrance.jpg";
 import hall from "@/assets/gallery-hall.jpg";
+import inauguration from "@/assets/gallery-inauguration.jpg";
 
 export function Gallery() {
   const images = [
@@ -9,6 +10,7 @@ export function Gallery() {
     { src: hall, alt: "Spacious study hall at Shreejan" },
     { src: entrance, alt: "Shreejan Study Centre entrance signage" },
     { src: cabins2, alt: "Long rows of ergonomic study desks" },
+    { src: inauguration, alt: "Inauguration ceremony with Hon. Nanasaheb", span: "md:col-span-2" },
   ];
   return (
     <section id="gallery" className="py-20 md:py-28 bg-background">

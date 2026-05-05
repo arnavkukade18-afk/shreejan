@@ -1,14 +1,14 @@
-import studyHall from "@/assets/study-hall.jpg";
-import inauguration from "@/assets/inauguration.jpg";
-import banner from "@/assets/banner.jpg";
+import cabins1 from "@/assets/gallery-cabins-1.jpg";
+import cabins2 from "@/assets/gallery-cabins-2.jpg";
+import entrance from "@/assets/gallery-entrance.jpg";
+import hall from "@/assets/gallery-hall.jpg";
 
 export function Gallery() {
   const images = [
-    { src: studyHall, alt: "Modern study cabins at Shreejan", span: "md:col-span-2 md:row-span-2" },
-    { src: inauguration, alt: "Inauguration ceremony" },
-    { src: banner, alt: "Shreejan Study Centre branding" },
-    { src: studyHall, alt: "Comfortable seating area" },
-    { src: inauguration, alt: "Founder & guests" },
+    { src: cabins1, alt: "Premium study cabins with personal lighting", span: "md:col-span-2 md:row-span-2" },
+    { src: hall, alt: "Spacious study hall at Shreejan" },
+    { src: entrance, alt: "Shreejan Study Centre entrance signage" },
+    { src: cabins2, alt: "Long rows of ergonomic study desks" },
   ];
   return (
     <section id="gallery" className="py-20 md:py-28 bg-background">

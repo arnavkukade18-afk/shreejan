@@ -54,6 +54,11 @@ export function About() {
             <div className="font-semibold text-sm">Hon. Nanasaheb</div>
             <div className="text-xs text-primary mt-1">12 October 2025</div>
           </div>
+          <div className="absolute -top-5 -right-5 bg-card border border-border shadow-elegant rounded-2xl p-4 max-w-[240px]">
+            <div className="text-xs text-muted-foreground">Founder</div>
+            <div className="font-semibold text-sm">Nandkishor Shridhar Pundkar</div>
+            <div className="text-xs text-primary mt-1">Shreejan Study Centre</div>
+          </div>
         </div>
       </div>
     </section>

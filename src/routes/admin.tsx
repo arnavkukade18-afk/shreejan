@@ -414,30 +414,24 @@ function SectionEditor({
     }
     setSaving(true);
     try {
-      const payload: Parameters<typeof adminUpsertSection>[0] extends undefined
-        ? never
-        : { data: Record<string, unknown> } = {
-        data: {
-          password,
-          ...(row?.id ? { id: row.id } : {}),
-          title: title.trim(),
-          body: body.trim() || null,
-          sort_order: sortOrder,
-          is_published: isPublished,
-        },
+      const data: Record<string, unknown> = {
+        password,
+        ...(row?.id ? { id: row.id } : {}),
+        title: title.trim(),
+        body: body.trim() || null,
+        sort_order: sortOrder,
+        is_published: isPublished,
       };
       if (file) {
         const base64 = await fileToBase64(file);
-        Object.assign(payload.data, {
-          filename: file.name,
-          contentType: file.type || "image/jpeg",
-          base64,
-        });
+        data.filename = file.name;
+        data.contentType = file.type || "image/jpeg";
+        data.base64 = base64;
       } else if (removeImage) {
-        Object.assign(payload.data, { remove_image: true });
+        data.remove_image = true;
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      await adminUpsertSection(payload as any);
+      await adminUpsertSection({ data } as any);
       toast.success("Saved");
       onSaved();
     } catch (e) {

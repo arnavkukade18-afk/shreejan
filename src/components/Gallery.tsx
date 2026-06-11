@@ -1,17 +1,34 @@
+import { useEffect, useState } from "react";
 import cabins1 from "@/assets/gallery-cabins-1.jpg";
 import cabins2 from "@/assets/gallery-cabins-2.jpg";
 import entrance from "@/assets/gallery-entrance.jpg";
 import hall from "@/assets/gallery-hall.jpg";
 import inauguration from "@/assets/gallery-inauguration.jpg";
+import { listGalleryImages } from "@/lib/admin.functions";
+
+const fallback = [
+  { src: cabins1, alt: "Premium study cabins with personal lighting" },
+  { src: cabins2, alt: "Long rows of ergonomic study desks" },
+  { src: hall, alt: "Spacious study hall at Shreejan" },
+  { src: inauguration, alt: "Inauguration ceremony with Hon. Nanasaheb" },
+  { src: entrance, alt: "Shreejan Study Centre entrance signage" },
+];
+
+type DbImage = { id: string; url: string; caption: string | null };
 
 export function Gallery() {
-  const images = [
-    { src: cabins1, alt: "Premium study cabins with personal lighting" },
-    { src: cabins2, alt: "Long rows of ergonomic study desks" },
-    { src: hall, alt: "Spacious study hall at Shreejan" },
-    { src: inauguration, alt: "Inauguration ceremony with Hon. Nanasaheb" },
-    { src: entrance, alt: "Shreejan Study Centre entrance signage" },
-  ];
+  const [dbImages, setDbImages] = useState<DbImage[] | null>(null);
+
+  useEffect(() => {
+    listGalleryImages()
+      .then((rows) => setDbImages(rows as DbImage[]))
+      .catch(() => setDbImages([]));
+  }, []);
+
+  const images =
+    dbImages && dbImages.length > 0
+      ? dbImages.map((r) => ({ src: r.url, alt: r.caption ?? "Shreejan Study Centre" }))
+      : fallback;
 
   return (
     <section id="gallery" className="py-20 md:py-28 bg-background">
@@ -41,9 +58,7 @@ export function Gallery() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
-                <span className="text-white text-sm font-medium leading-snug">
-                  {img.alt}
-                </span>
+                <span className="text-white text-sm font-medium leading-snug">{img.alt}</span>
               </div>
             </div>
           ))}

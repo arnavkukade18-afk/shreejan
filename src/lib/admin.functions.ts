@@ -115,7 +115,7 @@ export const adminUpdateGalleryImage = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     assertAdmin(data.password);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: Record<string, unknown> = {};
+    const patch: { caption?: string | null; sort_order?: number } = {};
     if (data.caption !== undefined) patch.caption = data.caption;
     if (data.sort_order !== undefined) patch.sort_order = data.sort_order;
     const { error } = await supabaseAdmin
@@ -217,7 +217,15 @@ export const adminUpsertSection = createServerFn({ method: "POST" })
         }
       }
 
-      const patch: Record<string, unknown> = {
+      const patch: {
+        title: string;
+        body: string | null;
+        updated_at: string;
+        sort_order?: number;
+        is_published?: boolean;
+        image_url?: string | null;
+        storage_path?: string | null;
+      } = {
         title: data.title,
         body: data.body ?? null,
         updated_at: new Date().toISOString(),
@@ -226,7 +234,7 @@ export const adminUpsertSection = createServerFn({ method: "POST" })
       if (data.is_published !== undefined) patch.is_published = data.is_published;
       if (image_url !== undefined) {
         patch.image_url = image_url;
-        patch.storage_path = storage_path;
+        patch.storage_path = storage_path ?? null;
       }
       const { data: row, error } = await supabaseAdmin
         .from("custom_sections")

@@ -12,6 +12,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { OfferBanner } from "@/components/OfferBanner";
+import { CustomSections } from "@/components/CustomSections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,6 +43,7 @@ function Index() {
         <Pricing />
         <Facilities />
         <Gallery />
+        <CustomSections />
         <Testimonials />
         <RegistrationForm />
         <PaymentQR />

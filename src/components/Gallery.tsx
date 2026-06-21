@@ -20,9 +20,38 @@ export function Gallery() {
   const [dbImages, setDbImages] = useState<DbImage[] | null>(null);
 
   useEffect(() => {
-    listGalleryImages()
-      .then((rows) => setDbImages(rows as DbImage[]))
-      .catch(() => setDbImages([]));
+    let active = true;
+    const load = () =>
+      listGalleryImages()
+        .then((rows) => {
+          if (active) setDbImages(rows as DbImage[]);
+        })
+        .catch(() => {
+          if (active) setDbImages([]);
+        });
+    load();
+
+    let channel: ReturnType<typeof import("@/integrations/supabase/client").supabase.channel> | null = null;
+    import("@/integrations/supabase/client").then(({ supabase }) => {
+      if (!active) return;
+      channel = supabase
+        .channel("gallery_images_changes")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "gallery_images" },
+          () => load(),
+        )
+        .subscribe();
+    });
+
+    return () => {
+      active = false;
+      if (channel) {
+        import("@/integrations/supabase/client").then(({ supabase }) => {
+          supabase.removeChannel(channel!);
+        });
+      }
+    };
   }, []);
 
   const images =

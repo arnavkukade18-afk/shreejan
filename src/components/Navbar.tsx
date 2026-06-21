@@ -116,6 +116,12 @@ export function Navbar() {
                 {l.label}
               </a>
             ))}
+            <button
+              onClick={handleAdmin}
+              className="px-3 py-3 text-left text-foreground border-b border-border/60 last:border-0 flex items-center gap-2"
+            >
+              <Lock className="w-4 h-4" /> Admin
+            </button>
           </div>
         </div>
       )}

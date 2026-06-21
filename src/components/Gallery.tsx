@@ -54,10 +54,10 @@ export function Gallery() {
     };
   }, []);
 
-  const images =
-    dbImages && dbImages.length > 0
-      ? dbImages.map((r) => ({ src: r.url, alt: r.caption ?? "Shreejan Study Centre" }))
-      : fallback;
+  const images = [
+    ...fallback,
+    ...(dbImages ?? []).map((r) => ({ src: r.url, alt: r.caption ?? "Shreejan Study Centre" })),
+  ];
 
   return (
     <section id="gallery" className="py-20 md:py-28 bg-background">

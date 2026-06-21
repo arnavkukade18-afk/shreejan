@@ -13,9 +13,38 @@ export function CustomSections() {
   const [sections, setSections] = useState<Section[]>([]);
 
   useEffect(() => {
-    listCustomSections()
-      .then((rows) => setSections(rows as Section[]))
-      .catch(() => setSections([]));
+    let active = true;
+    const load = () =>
+      listCustomSections()
+        .then((rows) => {
+          if (active) setSections(rows as Section[]);
+        })
+        .catch(() => {
+          if (active) setSections([]);
+        });
+    load();
+
+    let channel: ReturnType<typeof import("@/integrations/supabase/client").supabase.channel> | null = null;
+    import("@/integrations/supabase/client").then(({ supabase }) => {
+      if (!active) return;
+      channel = supabase
+        .channel("custom_sections_changes")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "custom_sections" },
+          () => load(),
+        )
+        .subscribe();
+    });
+
+    return () => {
+      active = false;
+      if (channel) {
+        import("@/integrations/supabase/client").then(({ supabase }) => {
+          supabase.removeChannel(channel!);
+        });
+      }
+    };
   }, []);
 
   if (sections.length === 0) return null;

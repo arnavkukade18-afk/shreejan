@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Lock } from "lucide-react";
 import logo from "@/assets/shreejan-logo.jpg";
 import { PHONE_PRIMARY } from "@/lib/contact";
 
@@ -16,6 +16,18 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleAdmin = () => {
+    const pwd = window.prompt("Enter admin password");
+    if (pwd === null) return;
+    if (pwd === "9999") {
+      setOpen(false);
+      navigate({ to: "/admin" });
+    } else {
+      window.alert("Incorrect password");
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -64,6 +76,17 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            onClick={handleAdmin}
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium transition-colors ${
+              scrolled
+                ? "text-foreground hover:bg-secondary hover:text-primary"
+                : "text-white/90 hover:bg-white/10 hover:text-white"
+            }`}
+            aria-label="Admin"
+          >
+            <Lock className="w-4 h-4" /> Admin
+          </button>
           <a
             href={`tel:${PHONE_PRIMARY}`}
             className="hidden sm:inline-flex items-center gap-2 bg-gradient-cyan text-primary-foreground px-4 py-2.5 rounded-full text-sm font-semibold shadow-soft hover:shadow-elegant transition-all hover:-translate-y-0.5"
@@ -93,6 +116,12 @@ export function Navbar() {
                 {l.label}
               </a>
             ))}
+            <button
+              onClick={handleAdmin}
+              className="px-3 py-3 text-left text-foreground border-b border-border/60 last:border-0 flex items-center gap-2"
+            >
+              <Lock className="w-4 h-4" /> Admin
+            </button>
           </div>
         </div>
       )}

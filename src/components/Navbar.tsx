@@ -16,6 +16,18 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleAdmin = () => {
+    const pwd = window.prompt("Enter admin password");
+    if (pwd === null) return;
+    if (pwd === "9999") {
+      setOpen(false);
+      navigate({ to: "/admin" });
+    } else {
+      window.alert("Incorrect password");
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);

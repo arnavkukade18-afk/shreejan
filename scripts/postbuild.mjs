@@ -75,7 +75,8 @@ async function run() {
   }
 
   const manifest = manifestFn();
-  const serverModule = await import(join(distServer, "index.mjs"));
+  const serverMod = await import(join(distServer, "index.mjs"));
+  const serverModule = serverMod.default || serverMod;
 
   // Render every static route defined in the manifest.
   const routes = Object.keys(manifest.routes).filter((r) => r !== "__root__");

@@ -1,15 +1,60 @@
 #!/usr/bin/env node
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, extname } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 const distClient = join(root, "dist", "client");
 const distServer = join(root, "dist", "server");
 
+const mimeTypes = {
+  ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".css": "text/css",
+  ".html": "text/html",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+};
+
+async function serveAsset(request) {
+  const url = new URL(request.url);
+  const filePath = join(distClient, url.pathname);
+  try {
+    const content = await readFile(filePath);
+    const ext = extname(filePath);
+    return new Response(content, {
+      headers: { "content-type": mimeTypes[ext] || "application/octet-stream" },
+    });
+  } catch {
+    return new Response("Not found", { status: 404 });
+  }
+}
+
+async function renderRoute(serverModule, pathname, outputPath) {
+  const req = new Request(`http://localhost${pathname}`, {
+    method: "GET",
+    headers: { Accept: "text/html" },
+  });
+
+  const waitUntil = () => {};
+  const env = { ASSETS: { fetch: serveAsset } };
+  const ctx = { context: { waitUntil }, waitUntil };
+
+  const res = await serverModule.fetch(req, env, ctx);
+  const html = await res.text();
+
+  await mkdir(dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, html, "utf-8");
+}
+
 async function run() {
-  // 1. Find and import the TanStack Start manifest.
   const serverFiles = await readdir(distServer);
   const manifestFile = serverFiles.find((f) =>
     f.startsWith("_tanstack-start-manifest_v-"),
@@ -30,46 +75,22 @@ async function run() {
   }
 
   const manifest = manifestFn();
-  const clientEntry = manifest.clientEntry;
+  const serverModule = await import(join(distServer, "index.mjs"));
 
-  if (!clientEntry) {
-    throw new Error("TanStack Start manifest missing clientEntry.");
+  // Render every static route defined in the manifest.
+  const routes = Object.keys(manifest.routes).filter((r) => r !== "__root__");
+  if (!routes.includes("/")) routes.unshift("/");
+
+  for (const route of routes) {
+    const outputPath =
+      route === "/"
+        ? join(distClient, "index.html")
+        : join(distClient, route, "index.html");
+    await renderRoute(serverModule, route, outputPath);
+    console.log(`Rendered ${route} -> ${outputPath}`);
   }
 
-  // 2. Find the hashed CSS file.
-  const assetFiles = await readdir(join(distClient, "assets"));
-  const cssFile = assetFiles.find((f) => /^styles-.*\.css$/.test(f));
-
-  // 3. Build the HTML shell.
-  const title = "Shreejan Study Centre — Best Study Library in Shegaon";
-  const description = "Shegaon's premium abhyasika for UPSC, MPSC, NEET, JEE aspirants.";
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title}</title>
-    <meta name="description" content="${description}" />
-    <meta name="author" content="Shreejan Study Centre" />
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${title}" />
-    <meta name="twitter:description" content="${description}" />
-    <link rel="icon" href="/favicon.ico" />
-    ${cssFile ? `<link rel="stylesheet" href="/assets/${cssFile}" />` : ""}
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="${clientEntry}"></script>
-  </body>
-</html>
-`;
-
-  await writeFile(join(distClient, "index.html"), html, "utf-8");
-  console.log("Generated dist/client/index.html for Firebase Hosting.");
+  console.log("Generated static HTML files for Firebase Hosting.");
 }
 
 run().catch((err) => {

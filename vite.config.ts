@@ -6,11 +6,4 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig({
-  tanstackStart: {
-    prerender: {
-      enabled: true,
-      concurrency: 2,
-    },
-  },
-});
+export default defineConfig();
